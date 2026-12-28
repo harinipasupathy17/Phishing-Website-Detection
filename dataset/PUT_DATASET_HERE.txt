@@ -1,0 +1,1 @@
+Place PhiUSIIL_Phishing_URL_Dataset.csv in this folder. See README.md for download and label details.

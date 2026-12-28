@@ -1,0 +1,31 @@
+{
+  "dataset_rows": 235370,
+  "feature_count": 30,
+  "positive_class": "Phishing",
+  "metrics": [
+    {
+      "model": "SVM",
+      "accuracy": 0.9934995963801674,
+      "precision": 0.9988912408023385,
+      "recall": 0.9858734580183048,
+      "f1_score": 0.9923396585390277,
+      "roc_auc": 0.9958894569521395
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.995751370183116,
+      "precision": 0.9987471183722562,
+      "recall": 0.9912952646239555,
+      "f1_score": 0.9950072395027211,
+      "roc_auc": 0.9976065043900012
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.995751370183116,
+      "precision": 0.9989471573247769,
+      "recall": 0.9910962992439316,
+      "f1_score": 0.9950062421972534,
+      "roc_auc": 0.9976768145281173
+    }
+  ]
+}
