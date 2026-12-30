@@ -44,17 +44,46 @@ def explain_features(url):
         reasons.append("No obvious lexical warning signs were detected; this does not guarantee the site is safe.")
     return reasons
 
-def predict_url(url, model_name):
-    bundle = load_model(model_name)
+
+def predict_url(url, model_name=None):
     X = features_for_urls([url])
-    model = bundle["model"]
-    phishing_probability = float(model.predict_proba(X)[0][1])
-    predicted = int(phishing_probability >= 0.5)
-    risk = "High" if phishing_probability >= 0.75 else "Medium" if phishing_probability >= 0.40 else "Low"
+
+    predictions = {}
+    probabilities = {}
+
+    for name in MODEL_FILES:
+        bundle = load_model(name)
+        model = bundle["model"]
+
+        probability = float(model.predict_proba(X)[0][1])
+        probabilities[name] = probability
+        predictions[name] = int(probability >= 0.5)
+
+    # Majority Voting
+    phishing_votes = sum(predictions.values())
+
+    final_prediction = (
+        "Phishing" if phishing_votes >= 2 else "Legitimate"
+    )
+
+    # Average phishing probability
+    phishing_probability = sum(probabilities.values()) / len(probabilities)
+
+    risk = (
+        "High" if phishing_probability >= 0.75
+        else "Medium" if phishing_probability >= 0.40
+        else "Low"
+    )
+
     return {
-        "prediction": "Phishing" if predicted else "Legitimate",
+        "prediction": final_prediction,
         "phishing_probability": phishing_probability,
         "confidence": max(phishing_probability, 1 - phishing_probability),
         "risk": risk,
         "reasons": explain_features(url),
+        "individual_predictions": {
+            name: "Phishing" if predictions[name] else "Legitimate"
+            for name in predictions
+        }
     }
+
